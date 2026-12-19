@@ -6,7 +6,7 @@ android {
     namespace = "com.cta.app"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.cta.app"
+        applicationId = "com.cta.app.mod"
         minSdk = 21
         targetSdk = 35
         versionCode = 1

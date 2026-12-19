@@ -1,4 +1,4 @@
-name: Build Candy Blast APK
+name: Build Candy Blast MOD APK
 
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ on:
         default: 'DEBUG_APK'
   push:
     branches:
-      - 'main'
+      - 'mod'
     paths-ignore:
       - 'README.md'
 
@@ -185,11 +185,11 @@ jobs:
           set -euo pipefail
           PKG_FILE="${{ steps.verify_output.outputs.output_file }}"
           if [ -n "$PKG_FILE" ] && [ -f "$PKG_FILE" ]; then
-            ASSET_PATH="${RUNNER_TEMP}/candy-blast-${GITHUB_RUN_NUMBER}.apk"
+            ASSET_PATH="${RUNNER_TEMP}/candy-blast-mod-${GITHUB_RUN_NUMBER}.apk"
             cp "$PKG_FILE" "$ASSET_PATH"
-            gh release create "build-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}" "$ASSET_PATH" \
+            gh release create "mod-build-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}" "$ASSET_PATH" \
               --target "${GITHUB_SHA}" \
-              --title "Candy Blast #${GITHUB_RUN_NUMBER}" \
+              --title "Candy Blast MOD #${GITHUB_RUN_NUMBER}" \
               --notes "Built automatically by CTA APK BUILD" \
-              --latest
+              --latest=false
           fi
