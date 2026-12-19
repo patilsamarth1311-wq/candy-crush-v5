@@ -1,2 +1,2 @@
-# candy-crush-v5
-Android app 'Candy-Crush-v5' built with CTA APK BUILD
+# Candy Blast
+Created by Oham Press · Instagram @op_press_09

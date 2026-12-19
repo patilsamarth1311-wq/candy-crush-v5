@@ -1,4 +1,4 @@
-name: Build Candy-Crush-v5 APK
+name: Build Candy Blast APK
 
 on:
   workflow_dispatch:
@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   build-apk:
-    name: Build Candy-Crush-v5 (Debug APK)
+    name: Build Candy Blast (Debug APK)
     runs-on: ubuntu-latest
 
     steps:
@@ -185,11 +185,11 @@ jobs:
           set -euo pipefail
           PKG_FILE="${{ steps.verify_output.outputs.output_file }}"
           if [ -n "$PKG_FILE" ] && [ -f "$PKG_FILE" ]; then
-            ASSET_PATH="${RUNNER_TEMP}/candy-crush-v5-${GITHUB_RUN_NUMBER}.apk"
+            ASSET_PATH="${RUNNER_TEMP}/candy-blast-${GITHUB_RUN_NUMBER}.apk"
             cp "$PKG_FILE" "$ASSET_PATH"
             gh release create "build-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}" "$ASSET_PATH" \
               --target "${GITHUB_SHA}" \
-              --title "Candy-Crush-v5 #${GITHUB_RUN_NUMBER}" \
+              --title "Candy Blast #${GITHUB_RUN_NUMBER}" \
               --notes "Built automatically by CTA APK BUILD" \
               --latest
           fi
